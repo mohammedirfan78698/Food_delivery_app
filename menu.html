@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodie — Menu</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Foodie</a>
+    <nav>
+      <a href="index.html" id="nav-login">Login</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="menuGrid" class="grid"></section>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> Foodie</footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateCartCount();
+
+    const MENU = [
+      { id: 'm1', name: 'Margherita Pizza', category: 'Pizza', price: 6.5 },
+      { id: 'm2', name: 'Veg Burger', category: 'Burger', price: 4.0 },
+      { id: 'm3', name: 'Cold Coffee', category: 'Drinks', price: 2.0 }
+    ];
+
+    function renderMenu(items) {
+      menuGrid.innerHTML = items.map(it => `
+        <article class="card item">
+          <h3>${it.name}</h3>
+          <p class="muted">${it.category} • $${it.price.toFixed(2)}</p>
+          <div class="item-actions">
+            <input type="number" min="1" value="1" id="qty-${it.id}" class="qty"/>
+            <button class="btn" onclick="addToCart('${it.id}','${it.name}',${it.price})">Add</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderMenu(MENU);
+    window.addToCart = function(id, name, price){
+      const qty = parseInt(document.getElementById(`qty-${id}`).value) || 1;
+      addItemToCart({ id, name, price, qty });
+      updateCartCount();
+      alert(`${qty} x ${name} added to cart`);
+    };
+
+    const user = getCurrentUser();
+    const navLogin = document.getElementById('nav-login');
+    if(user) { navLogin.textContent = `Hi, ${user.email.split('@')[0]}`; }
+  </script>
+</body>
+</html>

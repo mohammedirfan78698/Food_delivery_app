@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodie — Cart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Foodie</a>
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="index.html" id="nav-login">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Your Cart</h2>
+    <section id="cartArea"></section>
+    <section id="checkoutArea"></section>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> Foodie</footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateCartCount();
+    renderCart();
+
+    const user = getCurrentUser();
+    if(user) document.getElementById('nav-login').textContent = `Hi, ${user.email.split('@')[0]}`;
+
+    window.checkout = function(){
+      if(getCart().length === 0) return alert('Cart empty!');
+      if(!user) return alert('Login first!');
+      localStorage.removeItem('foodie_cart');
+      updateCartCount();
+      renderCart();
+      checkoutArea.innerHTML = `<div class="card">Order placed successfully!</div>`;
+    };
+  </script>
+</body>
+</html>
